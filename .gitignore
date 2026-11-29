@@ -24,6 +24,8 @@ share/python-wheels/
 *.egg-info/
 .installed.cfg
 *.egg
+*.exe
+*.spec
 MANIFEST
 
 # PyInstaller
@@ -35,6 +37,9 @@ MANIFEST
 # Installer logs
 pip-log.txt
 pip-delete-this-directory.txt
+
+# Local settings
+settings.json
 
 # Unit test / coverage reports
 htmlcov/
@@ -221,3 +226,11 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Temporary files
+*.tmp
+~$*
+
+# IDE
+.vscode/
+.idea/
