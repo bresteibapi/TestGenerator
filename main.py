@@ -142,18 +142,18 @@ def load_questions(path):
     try:
         rows = wb.worksheets[0].iter_rows(min_col=1, values_only=True)
         header = next(rows, ())
-        if [str(x or '').strip().casefold() for x in header[:7]] != [x.casefold() for x in HEADERS]:
-            raise ValueError('Первая строка должна содержать: ' + ', '.join(HEADERS))
+        if [str(x or '').strip().casefold() for x in header[:5]] != [x.casefold() for x in HEADERS[:5]]:
+            raise ValueError('Первая строка должна содержать: ' + ', '.join(HEADERS[:5]))
         for n, row in enumerate(rows, 2):
             if all(x is None or str(x).strip() == '' for x in row):
                 continue
             values = [str(x).strip() if x is not None else '' for x in row]
-            grade, topic, question, correct, *wrong = values
+            grade, topic, question, correct, *wrong = values + [''] * max(0, 5 - len(values))
             # Все непустые ячейки после правильного ответа — неверные ответы.
             # Дополнительные заголовки не обязательны, пропуски допускаются.
             wrong = [x for x in wrong if x]
-            if not all((grade, topic, question, correct)) or len(wrong) < 3 or grade not in [str(i) for i in range(1, 12)]:
-                errors.append(f'Строка {n}: заполните класс (1–11), тему, вопрос, правильный и минимум 3 неверных ответа.')
+            if not all((grade, topic, question, correct)) or len(wrong) < 1 or grade not in [str(i) for i in range(1, 12)]:
+                errors.append(f'Строка {n}: заполните класс (1–11), тему, вопрос, правильный и минимум 1 неверный ответ.')
                 continue
             if 1 + len(wrong) > len(LETTERS):
                 errors.append(f'Строка {n}: максимум {len(LETTERS)} вариантов ответа.')
